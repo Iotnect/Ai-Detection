@@ -63,7 +63,10 @@ test("UM ingress accepts firmware payload, persists retries once and returns san
     assert.equal(repeated.json().duplicate, true);
     assert.equal(repeated.json().id, first.json().id);
     assert.equal(repeated.json().received_at, first.json().received_at);
-    assert.equal((await post({ ...payload, timestamp: "2026-11-12T05:18:00Z", status: "WARNING", trigger: "HEARTBEAT" })).statusCode, 201);
+    assert.equal((await post({
+      ...payload, timestamp: "2026-11-12T05:18:00Z", level_code: 2,
+      status: "WARNING", waterline_y_px: 546, water_height_px: 894, trigger: "STATE CHANGE",
+    })).statusCode, 201);
     assert.equal((await post({ ...payload, timestamp: "2026-11-11T05:18:00Z" })).statusCode, 201);
     const history = await app.inject({ url: "/api/v1/um/events", headers: { origin: "https://neovision.iotnect.com" } });
     assert.equal(history.statusCode, 200);
@@ -76,6 +79,7 @@ test("UM ingress accepts firmware payload, persists retries once and returns san
     assert.equal((await app.inject({ method: "POST", url: "/api/v1/um/events", payload })).statusCode, 401);
     assert.equal((await post({ ...payload, device_id: "MBS-KDN-C1" })).statusCode, 403);
     assert.equal((await post({ ...payload, waterline_y_px: -1 })).statusCode, 400);
+    assert.equal((await post({ ...payload, water_height_px: -1 })).statusCode, 400);
     assert.equal((await post({ ...payload, streams: { raw_rtsp: "http://localhost/" } })).statusCode, 400);
     assert.equal((await post({ ...payload, timestamp: new Date(Date.now() + 600_000).toISOString() })).statusCode, 400);
   } finally { await app.close(); await db.close(); }

@@ -11,6 +11,7 @@ export const UmEventSchema = z.object({
   level_code: z.number().int().nonnegative(),
   status: z.enum(["NORMAL", "RISING", "WARNING", "DANGER"]),
   waterline_y_px: z.number().finite().nonnegative(),
+  water_height_px: z.number().finite().nonnegative().optional(),
   trigger: z.string().trim().min(1).max(64),
   streams: z.object({ raw_rtsp: rtspUrl.optional(), ai_rtsp: rtspUrl.optional() }).strict().optional(),
 }).strict();

@@ -36,6 +36,7 @@ Content-Type: application/json
   "level_code": 1,
   "status": "NORMAL",
   "waterline_y_px": 685,
+    "water_height_px": 755,
   "trigger": "STATE_CHANGE",
   "streams": {
     "raw_rtsp": "rtsp://ORANGE_PI_IP:8554/channel_0",
@@ -47,6 +48,8 @@ Content-Type: application/json
 Use the actual current timestamp with an explicit timezone for a live reading.
 UTC or +08:00 are supported. Timestamps more than five minutes in the future are
 rejected. Historical events remain visible as recorded history rather than live.
+`water_height_px` is optional and must be a finite, nonnegative number.
+The backend validates it on receipt. Stored readings and charts use `waterline_y_px`.
 The streams object and its fields are optional. RTSP/RTSPS addresses are stored
 privately for later video configuration; ingesting an address never initiates a
 network request. They are excluded from all dashboard responses and logs.
